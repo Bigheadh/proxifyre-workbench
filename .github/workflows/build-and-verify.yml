@@ -42,7 +42,12 @@ jobs:
               Port 22
           "@
 
-          & $ExePath --capture-screenshots "$ShotRoot\unconfigured"
+          $p1 = Start-Process -FilePath $ExePath -ArgumentList @("--capture-screenshots", "$ShotRoot\unconfigured") -Wait -PassThru
+          if (Test-Path "$ShotRoot\unconfigured\capture-error.txt") {
+            Get-Content "$ShotRoot\unconfigured\capture-error.txt"
+            throw "未配置态截图采集失败"
+          }
+          if ($p1.ExitCode -ne 0) { throw "未配置态截图进程退出码异常: $($p1.ExitCode)" }
 
           # 2) 启动真实本地 RFC 1928 SOCKS5 握手监听 (127.0.0.1:1080) 并放置标准客户端目录结构，验证首页就绪态浅色与深色运行截图
           $GeminiDir = Join-Path $env:LOCALAPPDATA "Google\Gemini\Application"
@@ -59,7 +64,7 @@ jobs:
             "socks5Host": "127.0.0.1",
             "socks5Port": 1080,
             "bypassLan": true,
-            "gemini": { "proxyEnabled": true },
+            "gemini": { "proxyEnabled": false },
             "antigravity": { "proxyEnabled": true },
             "dedicatedChrome": { "defaultUrl": "http://127.0.0.1:18318/" }
           }
@@ -86,9 +91,14 @@ jobs:
             }
           }
 
-          Start-Sleep -Milliseconds 400
+          Start-Sleep -Milliseconds 500
           try {
-            & $ExePath --capture-screenshots "$ShotRoot\ready"
+            $p2 = Start-Process -FilePath $ExePath -ArgumentList @("--capture-screenshots", "$ShotRoot\ready") -Wait -PassThru
+            if (Test-Path "$ShotRoot\ready\capture-error.txt") {
+              Get-Content "$ShotRoot\ready\capture-error.txt"
+              throw "就绪态截图采集失败"
+            }
+            if ($p2.ExitCode -ne 0) { throw "就绪态截图进程退出码异常: $($p2.ExitCode)" }
           } finally {
             Stop-Job $SocksJob -ErrorAction SilentlyContinue
             Remove-Job $SocksJob -Force -ErrorAction SilentlyContinue

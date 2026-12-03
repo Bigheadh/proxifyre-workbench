@@ -44,6 +44,12 @@ public partial class App : Application
             }
             catch (Exception ex)
             {
+                try
+                {
+                    Directory.CreateDirectory(outDir);
+                    System.IO.File.WriteAllText(System.IO.Path.Combine(outDir, "capture-error.txt"), ex.ToString());
+                }
+                catch { }
                 Console.Error.WriteLine($"截图采集失败：{ex}");
                 Shutdown(1);
             }
