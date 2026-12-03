@@ -53,6 +53,8 @@ public sealed record SshHostEntry(
     public string DisplayLabel => string.IsNullOrWhiteSpace(HostName)
         ? Alias
         : $"{Alias} ({(string.IsNullOrWhiteSpace(User) ? string.Empty : User + "@")}{HostName}{(Port.HasValue && Port.Value != 22 ? ":" + Port.Value : string.Empty)})";
+
+    public override string ToString() => DisplayLabel;
 }
 
 /// <summary>

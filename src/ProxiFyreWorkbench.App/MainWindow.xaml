@@ -319,7 +319,6 @@
                                           Style="{StaticResource FluentComboBoxStyle}"
                                           ItemsSource="{Binding SshHosts}"
                                           SelectedItem="{Binding SelectedSshHost}"
-                                          DisplayMemberPath="DisplayLabel"
                                           Margin="0,0,8,0"
                                           Visibility="{Binding IsPanelTunnelActive, Converter={StaticResource InverseBoolToVis}}" />
 
@@ -586,8 +585,7 @@
                                                FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4" />
                                     <ComboBox Style="{StaticResource FluentComboBoxStyle}"
                                               ItemsSource="{Binding SshHosts}"
-                                              SelectedItem="{Binding SelectedSshHost}"
-                                              DisplayMemberPath="DisplayLabel" />
+                                              SelectedItem="{Binding SelectedSshHost}" />
                                 </StackPanel>
                                 <Button Grid.Column="2" VerticalAlignment="Bottom" Content="刷新配置" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding ReloadSshHostsCommand}" />
                                 <Button Grid.Column="4" VerticalAlignment="Bottom" Content="建立隧道" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding ConnectSshTunnelCommand}" />

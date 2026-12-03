@@ -162,13 +162,16 @@ public sealed class DirectProxiFyreRunner : IProxiFyreEngineRunner
             LastErrorMessage = null;
             EngineStateChanged?.Invoke(true, proc.Id);
 
-            // 等待短暂窗口确认未因缺少 NDISAPI 驱动或权限而立即退出
-            await Task.Delay(350, cancellationToken).ConfigureAwait(false);
-            if (proc.HasExited)
+            // 轮询最多 1.2 秒（每 100ms 检查一次）：兼容 .NET Framework 冷启动耗时，同时准确捕获缺少 NDISAPI 驱动时的退出
+            for (var attempt = 0; attempt < 12; attempt++)
             {
-                LastErrorMessage ??= $"ProxiFyre 启动后立即退出（退出码 {SafeExitCode(proc)}），请检查 NDISAPI 驱动是否已安装并运行。";
-                EngineStateChanged?.Invoke(false, null);
-                return false;
+                await Task.Delay(100, cancellationToken).ConfigureAwait(false);
+                if (proc.HasExited)
+                {
+                    LastErrorMessage ??= $"ProxiFyre 启动后退出（退出码 {SafeExitCode(proc)}），请确认已安装并启动 Windows Packet Filter (NDISAPI) 驱动。";
+                    EngineStateChanged?.Invoke(false, null);
+                    return false;
+                }
             }
 
             return true;

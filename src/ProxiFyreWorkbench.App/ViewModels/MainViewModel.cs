@@ -955,16 +955,21 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private void UpdateEngineBadge()
     {
-        if (_engineRunner.IsRunning)
+        if (_engineRunner.IsRunning && _observationTracker.IsEngineReadyConfirmed)
         {
             var activeRuleCount = (GeminiCard.ProxyEnabled ? 1 : 0) + (AntigravityCard.ProxyEnabled ? 1 : 0);
             EngineBadgeText = $"分流核心：运行中 ({activeRuleCount} 项规则)";
             EngineBadgeTone = BadgeTone.Ready;
         }
+        else if (_engineRunner.IsRunning)
+        {
+            EngineBadgeText = "分流核心：正在初始化驱动...";
+            EngineBadgeTone = BadgeTone.RuleActive;
+        }
         else if (GeminiCard.ProxyEnabled || AntigravityCard.ProxyEnabled)
         {
             EngineBadgeText = _latestSocksStatus == Socks5EndpointStatus.Ready
-                ? "分流核心：等待启动 / 驱动检查"
+                ? (HasEnvironmentAttention ? "分流核心：待安装 NDISAPI 驱动" : "分流核心：等待启动")
                 : "分流核心：等待本地 SOCKS5 就绪";
             EngineBadgeTone = BadgeTone.Warning;
         }

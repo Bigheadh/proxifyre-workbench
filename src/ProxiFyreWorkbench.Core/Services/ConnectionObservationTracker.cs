@@ -48,6 +48,17 @@ public sealed partial class ConnectionObservationTracker
     private readonly Dictionary<ManagedClientKind, int> _observedEventCounts = new();
     private bool _engineReportedRunning;
 
+    public bool IsEngineReadyConfirmed
+    {
+        get
+        {
+            lock (_sync)
+            {
+                return _engineReportedRunning || _associatedClients.Count > 0;
+            }
+        }
+    }
+
     public DateTime? GetLastObservedLocalTime(ManagedClientKind kind)
     {
         lock (_sync)
