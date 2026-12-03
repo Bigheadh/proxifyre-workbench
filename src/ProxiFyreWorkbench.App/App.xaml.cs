@@ -46,7 +46,7 @@ public partial class App : Application
             {
                 try
                 {
-                    Directory.CreateDirectory(outDir);
+                    System.IO.Directory.CreateDirectory(outDir);
                     System.IO.File.WriteAllText(System.IO.Path.Combine(outDir, "capture-error.txt"), ex.ToString());
                 }
                 catch { }
