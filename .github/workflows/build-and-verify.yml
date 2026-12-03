@@ -1,0 +1,141 @@
+name: Windows 构建、测试与实机界面渲染验证
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v4
+
+      - name: 配置 .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: 执行打包与单元测试
+        shell: pwsh
+        run: ./scripts/package-win-x64.ps1
+
+      - name: 在真实 Windows 系统运行编译产物采集浅色与深色运行截图
+        shell: pwsh
+        run: |
+          $ExePath = Resolve-Path ".\dist\ProxiFyreWorkbench\ProxiFyreWorkbench.exe"
+          $ShotRoot = Join-Path $PWD "dist\screenshots"
+          New-Item -ItemType Directory -Force -Path "$ShotRoot\unconfigured" | Out-Null
+          New-Item -ItemType Directory -Force -Path "$ShotRoot\ready" | Out-Null
+
+          # 1) 采集默认未启动本地代理时的真实运行截图（验证“未就绪”诚实告警状态）
+          $SshDir = Join-Path $env:USERPROFILE ".ssh"
+          New-Item -ItemType Directory -Force -Path $SshDir | Out-Null
+          Set-Content -Path (Join-Path $SshDir "config") -Encoding UTF8 -Value @"
+          Host hk-relay
+              HostName 198.51.100.18
+              User dev
+              Port 22
+          "@
+
+          & $ExePath --capture-screenshots "$ShotRoot\unconfigured"
+
+          # 2) 启动真实本地 RFC 1928 SOCKS5 握手监听 (127.0.0.1:1080) 并放置标准客户端目录结构，验证首页就绪态浅色与深色运行截图
+          $GeminiDir = Join-Path $env:LOCALAPPDATA "Google\Gemini\Application"
+          $AgyDir = Join-Path $env:LOCALAPPDATA "Programs\Antigravity"
+          New-Item -ItemType Directory -Force -Path $GeminiDir | Out-Null
+          New-Item -ItemType Directory -Force -Path $AgyDir | Out-Null
+          Copy-Item "$env:SystemRoot\System32\whoami.exe" (Join-Path $GeminiDir "Gemini.exe") -Force
+          Copy-Item "$env:SystemRoot\System32\whoami.exe" (Join-Path $AgyDir "Antigravity.exe") -Force
+
+          $SettingsDir = Join-Path $env:LOCALAPPDATA "SshProxyTools\Workbench"
+          New-Item -ItemType Directory -Force -Path $SettingsDir | Out-Null
+          Set-Content -Path (Join-Path $SettingsDir "settings.json") -Encoding UTF8 -Value @"
+          {
+            "socks5Host": "127.0.0.1",
+            "socks5Port": 1080,
+            "bypassLan": true,
+            "gemini": { "proxyEnabled": true },
+            "antigravity": { "proxyEnabled": true },
+            "dedicatedChrome": { "defaultUrl": "http://127.0.0.1:18318/" }
+          }
+          "@
+
+          $SocksJob = Start-Job -ScriptBlock {
+            $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, 1080)
+            $listener.Start()
+            try {
+              while ($true) {
+                if ($listener.Pending()) {
+                  $client = $listener.AcceptTcpClient()
+                  $stream = $client.GetStream()
+                  $buf = New-Object byte[] 16
+                  $null = $stream.Read($buf, 0, $buf.Length)
+                  $stream.Write([byte[]]@(0x05, 0x00), 0, 2)
+                  $stream.Flush()
+                  $client.Close()
+                }
+                Start-Sleep -Milliseconds 25
+              }
+            } finally {
+              $listener.Stop()
+            }
+          }
+
+          Start-Sleep -Milliseconds 400
+          try {
+            & $ExePath --capture-screenshots "$ShotRoot\ready"
+          } finally {
+            Stop-Job $SocksJob -ErrorAction SilentlyContinue
+            Remove-Job $SocksJob -Force -ErrorAction SilentlyContinue
+          }
+
+          Copy-Item "$ShotRoot\ready\home-light.png" "$ShotRoot\home-light.png" -Force
+          Copy-Item "$ShotRoot\ready\home-dark.png" "$ShotRoot\home-dark.png" -Force
+          Copy-Item "$ShotRoot\ready\settings-light.png" "$ShotRoot\settings-light.png" -Force
+          Copy-Item "$ShotRoot\ready\settings-dark.png" "$ShotRoot\settings-dark.png" -Force
+          Copy-Item "$ShotRoot\unconfigured\home-light.png" "$ShotRoot\home-unready-light.png" -Force
+          Get-ChildItem -Recurse $ShotRoot
+
+      - name: 上传构建产物与实机运行截图
+        uses: actions/upload-artifact@v4
+        with:
+          name: ProxiFyreWorkbench-win-x64-bundle
+          path: |
+            dist/ProxiFyreWorkbench-win-x64.zip
+            dist/screenshots/*.png
+
+      - name: 发布或更新 GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $Tag = "v2.0.0"
+          $ReleaseExists = $true
+          gh release view $Tag 2>$null | Out-Null
+          if ($LASTEXITCODE -ne 0) { $ReleaseExists = $false }
+
+          if (-not $ReleaseExists) {
+            gh release create $Tag `
+              dist/ProxiFyreWorkbench-win-x64.zip `
+              dist/screenshots/home-light.png `
+              dist/screenshots/home-dark.png `
+              dist/screenshots/settings-light.png `
+              dist/screenshots/settings-dark.png `
+              dist/screenshots/home-unready-light.png `
+              --title "ProxiFyre 分流工作台 v2.0.0 (Windows x64)" `
+              --notes "基于 ProxiFyre v2.8.0 与 ProxiFyre UI 重新设计的中文桌面应用（自包含单文件版，内附 ProxiFyre 核心组件与实机渲染截图）。"
+          } else {
+            gh release upload $Tag `
+              dist/ProxiFyreWorkbench-win-x64.zip `
+              dist/screenshots/home-light.png `
+              dist/screenshots/home-dark.png `
+              dist/screenshots/settings-light.png `
+              dist/screenshots/settings-dark.png `
+              dist/screenshots/home-unready-light.png `
+              --clobber
+          }

@@ -1,0 +1,22 @@
+# .NET 构建输出
+bin/
+obj/
+out/
+dist/
+publish/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# IDE 与编辑器缓存
+.vs/
+.idea/
+.vscode/
+
+# 运行期与测试临时文件
+TestResults/
+*.log
+app-config.json
+app-config.json.bak
+settings.json

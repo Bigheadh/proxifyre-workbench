@@ -1,0 +1,85 @@
+<UserControl x:Class="ProxiFyreWorkbench.App.Controls.StatusBadge"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:infra="clr-namespace:ProxiFyreWorkbench.App.Infrastructure"
+             x:Name="BadgeRoot"
+             SnapsToDevicePixels="True">
+    <Border x:Name="PillBorder"
+            CornerRadius="11"
+            BorderThickness="1"
+            Padding="9,3.5"
+            Background="{DynamicResource StatusNeutralBgBrush}"
+            BorderBrush="{DynamicResource StatusNeutralBorderBrush}">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Tone, ElementName=BadgeRoot}" Value="{x:Static infra:BadgeTone.RuleActive}">
+                        <Setter Property="Background" Value="{DynamicResource StatusRuleBgBrush}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource StatusRuleBorderBrush}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tone, ElementName=BadgeRoot}" Value="{x:Static infra:BadgeTone.Ready}">
+                        <Setter Property="Background" Value="{DynamicResource StatusReadyBgBrush}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource StatusReadyBorderBrush}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tone, ElementName=BadgeRoot}" Value="{x:Static infra:BadgeTone.Warning}">
+                        <Setter Property="Background" Value="{DynamicResource StatusWarnBgBrush}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource StatusWarnBorderBrush}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tone, ElementName=BadgeRoot}" Value="{x:Static infra:BadgeTone.Danger}">
+                        <Setter Property="Background" Value="{DynamicResource StatusDangerBgBrush}" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource StatusDangerBorderBrush}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Ellipse Width="6.5" Height="6.5" Margin="0,0,6,0" VerticalAlignment="Center">
+                <Ellipse.Style>
+                    <Style TargetType="Ellipse">
+                        <Setter Property="Fill" Value="{DynamicResource StatusNeutralDotBrush}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Tone, ElementName=BadgeRoot}" Value="{x:Static infra:BadgeTone.RuleActive}">
+                                <Setter Property="Fill" Value="{DynamicResource StatusRuleDotBrush}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Tone, ElementName=BadgeRoot}" Value="{x:Static infra:BadgeTone.Ready}">
+                                <Setter Property="Fill" Value="{DynamicResource StatusReadyDotBrush}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Tone, ElementName=BadgeRoot}" Value="{x:Static infra:BadgeTone.Warning}">
+                                <Setter Property="Fill" Value="{DynamicResource StatusWarnDotBrush}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Tone, ElementName=BadgeRoot}" Value="{x:Static infra:BadgeTone.Danger}">
+                                <Setter Property="Fill" Value="{DynamicResource StatusDangerDotBrush}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Ellipse.Style>
+            </Ellipse>
+
+            <TextBlock Text="{Binding Text, ElementName=BadgeRoot}"
+                       FontSize="11.5"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource StatusNeutralTextBrush}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Tone, ElementName=BadgeRoot}" Value="{x:Static infra:BadgeTone.RuleActive}">
+                                <Setter Property="Foreground" Value="{DynamicResource StatusRuleTextBrush}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Tone, ElementName=BadgeRoot}" Value="{x:Static infra:BadgeTone.Ready}">
+                                <Setter Property="Foreground" Value="{DynamicResource StatusReadyTextBrush}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Tone, ElementName=BadgeRoot}" Value="{x:Static infra:BadgeTone.Warning}">
+                                <Setter Property="Foreground" Value="{DynamicResource StatusWarnTextBrush}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Tone, ElementName=BadgeRoot}" Value="{x:Static infra:BadgeTone.Danger}">
+                                <Setter Property="Foreground" Value="{DynamicResource StatusDangerTextBrush}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </StackPanel>
+    </Border>
+</UserControl>

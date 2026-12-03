@@ -1,0 +1,125 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- 1. Google Gemini 高清矢量图标（四芒曲星渐变标识 + 小星点缀） -->
+    <LinearGradientBrush x:Key="GeminiSparkGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1A73E8" Offset="0.0" />
+        <GradientStop Color="#26A69A" Offset="0.58" />
+        <GradientStop Color="#E8715A" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <DrawingImage x:Key="GeminiAppIconDrawing">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 L48,0 L48,48 L0,48 Z" />
+                <!-- 主四芒曲星 -->
+                <GeometryDrawing Brush="{StaticResource GeminiSparkGradient}"
+                                 Geometry="M23,5 C23.7,14.8 29.2,20.3 39,21 C29.2,21.7 23.7,27.2 23,37 C22.3,27.2 16.8,21.7 7,21 C16.8,20.3 22.3,14.8 23,5 Z" />
+                <!-- 右下辅星 -->
+                <GeometryDrawing Brush="#3B82F6"
+                                 Geometry="M36.5,29.5 C36.8,33.1 38.9,35.2 42.5,35.5 C38.9,35.8 36.8,37.9 36.5,41.5 C36.2,37.9 34.1,35.8 30.5,35.5 C34.1,35.2 36.2,33.1 36.5,29.5 Z" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 2. Google Antigravity 高清矢量图标（反重力上升棱镜与轨道弧面） -->
+    <LinearGradientBrush x:Key="AntigravityMainGradient" StartPoint="0,1" EndPoint="1,0">
+        <GradientStop Color="#1967D2" Offset="0.0" />
+        <GradientStop Color="#0288D1" Offset="0.55" />
+        <GradientStop Color="#00ACC1" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <DrawingImage x:Key="AntigravityAppIconDrawing">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 L48,0 L48,48 L0,48 Z" />
+                <!-- 上升三角翼主体 -->
+                <GeometryDrawing Brush="{StaticResource AntigravityMainGradient}"
+                                 Geometry="M24,6 L40,35 L31.8,35 L24,20.6 L16.2,35 L8,35 Z" />
+                <!-- 核心悬浮晶体 -->
+                <GeometryDrawing Brush="#F9AB00"
+                                 Geometry="M24,25.5 L29.2,35 L24,41.5 L18.8,35 Z" />
+                <!-- 环绕防重力轨道 -->
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#34A853" Thickness="2.4" StartLineCap="Round" EndLineCap="Round" />
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M9.5,27.5 C14.5,32.2 33.5,32.2 38.5,27.5" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 3. 专用 Google Chrome 高清矢量图标（标准四色光圈 + 右下独立隧道角标） -->
+    <DrawingImage x:Key="DedicatedChromeAppIconDrawing">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 L48,0 L48,48 L0,48 Z" />
+                <!-- 底部圆盘背景白衬 -->
+                <GeometryDrawing Brush="#FFFFFF">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="23,23" RadiusX="17" RadiusY="17" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <!-- 红色顶扇区 -->
+                <GeometryDrawing Brush="#EA4335"
+                                 Geometry="M23,6 A17,17 0 0,1 37.7,14.5 L23,14.5 A8.5,8.5 0 0,0 15.6,18.7 L9.8,12.2 A17,17 0 0,1 23,6 Z" />
+                <!-- 黄色右扇区 -->
+                <GeometryDrawing Brush="#FBBC04"
+                                 Geometry="M37.7,14.5 A17,17 0 0,1 21.8,39.9 L29.2,27.2 A8.5,8.5 0 0,0 23,14.5 Z" />
+                <!-- 绿色左扇区 -->
+                <GeometryDrawing Brush="#34A853"
+                                 Geometry="M21.8,39.9 A17,17 0 0,1 9.8,12.2 L16.8,26.8 A8.5,8.5 0 0,0 29.2,27.2 Z" />
+                <!-- 中央白环与蓝色镜头 -->
+                <GeometryDrawing Brush="#FFFFFF">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="23,23" RadiusX="8.2" RadiusY="8.2" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#1A73E8">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="23,23" RadiusX="6.4" RadiusY="6.4" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <!-- 右下角独立隧道徽标 -->
+                <GeometryDrawing Brush="#0F6CBD">
+                    <GeometryDrawing.Geometry>
+                        <EllipseGeometry Center="36.5,36.5" RadiusX="8.5" RadiusY="8.5" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#FFFFFF" Thickness="1.8" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" />
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M33,36.5 L40,36.5 M37.2,33.7 L40,36.5 L37.2,39.3" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 4. 应用左上角品牌徽标（三路分流棱镜） -->
+    <DrawingImage x:Key="WorkbenchLogoDrawing">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#0F6CBD">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="2,2,28,28" RadiusX="7" RadiusY="7" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing>
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#FFFFFF" Thickness="2.3" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" />
+                    </GeometryDrawing.Pen>
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M8,16 L15,16 M15,16 L23,9.5 M15,16 L24,16 M15,16 L23,22.5" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+</ResourceDictionary>

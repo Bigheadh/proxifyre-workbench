@@ -1,0 +1,69 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Windows 11 现代深色语义调色板（中性深岩灰，禁用深底紫字，对比度清晰柔和） -->
+    <Color x:Key="WindowCanvasColor">#171A1F</Color>
+    <SolidColorBrush x:Key="WindowCanvasBrush" Color="#171A1F" />
+    <SolidColorBrush x:Key="WindowOuterBorderBrush" Color="#323843" />
+
+    <SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="#14171C" />
+    <SolidColorBrush x:Key="SurfacePrimaryBrush" Color="#20252D" />
+    <SolidColorBrush x:Key="SurfaceSecondaryBrush" Color="#1C2027" />
+    <SolidColorBrush x:Key="SurfaceSubtleBrush" Color="#282E38" />
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#2F3642" />
+    <SolidColorBrush x:Key="SurfacePressedBrush" Color="#37404E" />
+
+    <SolidColorBrush x:Key="StrokeDefaultBrush" Color="#2E3541" />
+    <SolidColorBrush x:Key="StrokeStrongBrush" Color="#3E4756" />
+    <SolidColorBrush x:Key="DividerBrush" Color="#282E39" />
+
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#EEF2F6" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#9FA9B7" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#737E8E" />
+    <SolidColorBrush x:Key="TextOnAccentBrush" Color="#08131E" />
+
+    <!-- 深色模式主强调色：清澈天青蓝 -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#4CC2FF" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#6FD0FF" />
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="#33AEEB" />
+    <SolidColorBrush x:Key="AccentSubtleBgBrush" Color="#162B3F" />
+    <SolidColorBrush x:Key="AccentSubtleBorderBrush" Color="#264E73" />
+    <SolidColorBrush x:Key="AccentSubtleTextBrush" Color="#82D4FF" />
+
+    <!-- 状态语义色 -->
+    <SolidColorBrush x:Key="StatusNeutralBgBrush" Color="#282E38" />
+    <SolidColorBrush x:Key="StatusNeutralBorderBrush" Color="#39414F" />
+    <SolidColorBrush x:Key="StatusNeutralTextBrush" Color="#B7C1CF" />
+    <SolidColorBrush x:Key="StatusNeutralDotBrush" Color="#7D8897" />
+
+    <SolidColorBrush x:Key="StatusRuleBgBrush" Color="#152B40" />
+    <SolidColorBrush x:Key="StatusRuleBorderBrush" Color="#265077" />
+    <SolidColorBrush x:Key="StatusRuleTextBrush" Color="#7CCBFF" />
+    <SolidColorBrush x:Key="StatusRuleDotBrush" Color="#4CC2FF" />
+
+    <SolidColorBrush x:Key="StatusReadyBgBrush" Color="#132F22" />
+    <SolidColorBrush x:Key="StatusReadyBorderBrush" Color="#22573D" />
+    <SolidColorBrush x:Key="StatusReadyTextBrush" Color="#6CE09E" />
+    <SolidColorBrush x:Key="StatusReadyDotBrush" Color="#37C877" />
+
+    <SolidColorBrush x:Key="StatusWarnBgBrush" Color="#342713" />
+    <SolidColorBrush x:Key="StatusWarnBorderBrush" Color="#61471E" />
+    <SolidColorBrush x:Key="StatusWarnTextBrush" Color="#F9CA75" />
+    <SolidColorBrush x:Key="StatusWarnDotBrush" Color="#F5A623" />
+
+    <SolidColorBrush x:Key="StatusDangerBgBrush" Color="#381C1E" />
+    <SolidColorBrush x:Key="StatusDangerBorderBrush" Color="#692F34" />
+    <SolidColorBrush x:Key="StatusDangerTextBrush" Color="#FCA0A2" />
+    <SolidColorBrush x:Key="StatusDangerDotBrush" Color="#F05252" />
+
+    <!-- 图标底板 -->
+    <SolidColorBrush x:Key="AppIconTileBgBrush" Color="#272D37" />
+    <SolidColorBrush x:Key="AppIconTileBorderBrush" Color="#363E4C" />
+
+    <!-- 输入框与滚动条 -->
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#181C22" />
+    <SolidColorBrush x:Key="InputBorderBrush" Color="#3B4352" />
+    <SolidColorBrush x:Key="LogConsoleBgBrush" Color="#15181E" />
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#414A59" />
+
+</ResourceDictionary>

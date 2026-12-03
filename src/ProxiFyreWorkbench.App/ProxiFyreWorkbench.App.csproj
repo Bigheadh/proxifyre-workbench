@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <UseWPF>true</UseWPF>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ProxiFyreWorkbench</AssemblyName>
+    <RootNamespace>ProxiFyreWorkbench.App</RootNamespace>
+    <ApplicationIcon>Resources\workbench.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>2.0.0</Version>
+    <FileVersion>2.0.0.0</FileVersion>
+    <Company>ProxiFyre Workbench</Company>
+    <Product>ProxiFyre 分流工作台</Product>
+    <Description>基于 ProxiFyre 与 ProxiFyre UI 重新设计的中文桌面应用分流工作台</Description>
+    <Copyright>Copyright © 2026 AGPL-3.0</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ProxiFyreWorkbench.Core\ProxiFyreWorkbench.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\workbench.ico" />
+  </ItemGroup>
+
+</Project>
